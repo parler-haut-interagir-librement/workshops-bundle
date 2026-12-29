@@ -1,8 +1,30 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/workshops-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.2.0-alpha - 2026-12-29
+
+**When upgrading**: on MySQL and MariaDB, run the migration that the next `doctrine:migrations:diff` writes, which
+brings the keys to `utf8mb4_bin` and keeps every row. See [Upgrading from 0.1](doc/installation.md#upgrading-from-01).
+On PostgreSQL, there is nothing to run.
+
+### Security
+
+- On MySQL and MariaDB, `ann` who registers after `Ann` has a registration of their own, and no longer reads nor cancels
+  the one of `Ann`: the column of the participants set no collation, so that it folded case and accents.
+  `BinaryKeysListener` gives it `utf8mb4_bin`.
+- A registration is never given to a participant who differs by final spaces only, which `utf8mb4_bin` ignores.
+- Refuses `phil/waitlist-bundle` before 0.3.0-alpha when installed, where MySQL gave a participant the entry of another;
+  earlier versions are no longer accepted.
+
+### Changed
+
+- The development requirements take `phil/waitlist-bundle` 0.3, the minor version its main branch opens, and no
+  earlier one.
 
 ## 0.1.0-alpha - 2026-11-27
 
